@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304b8e">
+  <title>Admin | TR Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="topline"><span>TR RANKINGS</span><span>ADMIN CONSOLE</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="../index.html" aria-label="TR Global Rankings home">
+        <img src="../TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <nav class="navigation" aria-label="Admin navigation">
+        <a href="../index.html">Website</a>
+        <a href="index.html">Login Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <h1 class="admin-title">Access Requests</h1>
+    <p class="admin-sub">Review and approve portal access requests.</p>
+
+    <div class="admin-card" id="keyCard">
+      <form id="unlockForm">
+        <div class="form-group">
+          <label for="adminKey">Admin Key</label>
+          <input type="password" id="adminKey" autocomplete="current-password" placeholder="Enter admin secret">
+        </div>
+        <button type="submit" class="btn-primary" id="unlockBtn">Unlock</button>
+        <div id="keyStatus" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="admin-card hidden" id="requestsCard">
+      <div class="admin-card-header">
+        <h2>Requests</h2>
+        <div class="admin-actions">
+          <button type="button" class="btn-primary btn-sm" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn-secondary btn-sm" id="lockBtn">Lock</button>
+        </div>
+      </div>
+      <div id="actionStatus" class="status-msg" role="status" aria-live="polite"></div>
+      <div id="credResult"></div>
+      <div id="requestsTable"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span>
+    </div>
+  </footer>
+  <script src="../script.js"></script>
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://jeaxzurnvuyzuernqovj.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_WfNTASFUCg9jXx4wXkJwug_lvU0Uh1U';
+      const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/hyper-endpoint`;
+
+      const unlockForm = document.getElementById('unlockForm');
+      const adminKeyInput = document.getElementById('adminKey');
+      const keyStatus = document.getElementById('keyStatus');
+      const actionStatus = document.getElementById('actionStatus');
+      const keyCard = document.getElementById('keyCard');
+      const requestsCard = document.getElementById('requestsCard');
+      const credResult = document.getElementById('credResult');
+      const requestsTable = document.getElementById('requestsTable');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const lockBtn = document.getElementById('lockBtn');
+
+      function setStatus(el, text, isError = false) {
+        el.textContent = text;
+        el.className = `status-msg show ${isError ? 'err' : 'ok'}`;
+      }
+
+      function clearStatus(el) {
+        el.textContent = '';
+        el.className = 'status-msg';
+      }
+
+      function getAdminKey() {
+        try {
+          return sessionStorage.getItem('admin_secret') || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[c]));
+      }
+
+      async function callAdmin(payload) {
+        const res = await fetch(FUNCTION_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            'x-admin-key': getAdminKey()
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (err) {
+          if (!res.ok) throw new Error(`Server error (${res.status})`);
+        }
+
+        if (!res.ok || !data || data.status !== 'success') {
+          throw new Error((data && data.message) || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      function showCredentials(email, tempPassword) {
+        credResult.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'cred-box';
+
+        const text = document.createElement('div');
+        text.append('Approved ');
+        const emailStrong = document.createElement('strong');
+        emailStrong.textContent = email;
+        text.appendChild(emailStrong);
+        text.append(' — temporary password: ');
+        const pwdCode = document.createElement('code');
+        pwdCode.textContent = tempPassword;
+        text.appendChild(pwdCode);
+
+        const actions = document.createElement('div');
+        actions.className = 'cred-box-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-primary btn-sm';
+        copyBtn.textContent = 'Copy credentials';
+        copyBtn.addEventListener('click', async () => {
+          const formatted = `${email} / ${tempPassword}`;
+          try {
+            await navigator.clipboard.writeText(formatted);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy credentials'; }, 2000);
+          } catch (err) {
+            setStatus(actionStatus, 'Could not copy automatically. Please select and copy the credentials manually.', true);
+          }
+        });
+
+        const dismissBtn = document.createElement('button');
+        dismissBtn.type = 'button';
+        dismissBtn.className = 'btn-secondary btn-sm';
+        dismissBtn.textContent = 'Dismiss';
+        dismissBtn.addEventListener('click', () => {
+          credResult.innerHTML = '';
+        });
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(dismissBtn);
+        box.appendChild(text);
+        box.appendChild(actions);
+        credResult.appendChild(box);
+      }
+
+      function renderRequests(requests) {
+        if (!requests || requests.length === 0) {
+          requestsTable.innerHTML = '<p class="muted-note">No access requests yet.</p>';
+          return;
+        }
+
+        const rows = requests.map((r) => `
+          <tr>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.email)}</td>
+            <td>${escapeHtml(r.institution)}</td>
+            <td>${escapeHtml(r.role)}</td>
+            <td><span class="badge ${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></td>
+            <td>${r.created_at ? escapeHtml(new Date(r.created_at).toLocaleString()) : ''}</td>
+            <td>${r.status === 'pending' ? `
+              <div class="action-group">
+                <button type="button" class="btn-approve" data-action="approve" data-email="${escapeHtml(r.email)}" data-name="${escapeHtml(r.name)}">Approve</button>
+                <button type="button" class="btn-reject" data-action="reject" data-email="${escapeHtml(r.email)}">Reject</button>
+              </div>
+            ` : ''}</td>
+          </tr>
+        `).join('');
+
+        requestsTable.innerHTML = `
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Institution</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Requested</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+
+        requestsTable.querySelectorAll('button[data-action]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            clearStatus(actionStatus);
+            try {
+              const result = await callAdmin({
+                action: btn.dataset.action,
+                email: btn.dataset.email,
+                name: btn.dataset.name
+              });
+              if (btn.dataset.action === 'approve' && result.temp_password) {
+                showCredentials(result.email || btn.dataset.email, result.temp_password);
+                setStatus(actionStatus, 'Request approved. Save the temporary password shown below.');
+              } else {
+                setStatus(actionStatus, `Request ${btn.dataset.action === 'approve' ? 'approved' : 'rejected'}.`);
+              }
+              await loadRequests();
+            } catch (err) {
+              setStatus(actionStatus, err.message || 'Action failed.', true);
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      async function loadRequests() {
+        requestsTable.innerHTML = '<p class="muted-note">Loading...</p>';
+        try {
+          const data = await callAdmin({ action: 'list' });
+          renderRequests(data.requests);
+        } catch (err) {
+          if (err.message === 'Unauthorized') {
+            try { sessionStorage.removeItem('admin_secret'); } catch (e) {}
+            keyCard.classList.remove('hidden');
+            requestsCard.classList.add('hidden');
+            credResult.innerHTML = '';
+            setStatus(keyStatus, 'Invalid admin key.', true);
+          } else {
+            requestsTable.innerHTML = '';
+            setStatus(actionStatus, err.message || 'Failed to load requests.', true);
+          }
+        }
+      }
+
+      unlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = adminKeyInput.value.trim();
+        if (!key) {
+          setStatus(keyStatus, 'Enter the admin key.', true);
+          return;
+        }
+        try {
+          sessionStorage.setItem('admin_secret', key);
+        } catch (err) {
+          setStatus(keyStatus, 'Please allow session storage in your browser.', true);
+          return;
+        }
+        clearStatus(keyStatus);
+        clearStatus(actionStatus);
+        adminKeyInput.value = '';
+        keyCard.classList.add('hidden');
+        requestsCard.classList.remove('hidden');
+        loadRequests();
+      });
+
+      lockBtn.addEventListener('click', () => {
+        try { sessionStorage.removeItem('admin_secret'); } catch (err) {}
+        credResult.innerHTML = '';
+        requestsTable.innerHTML = '';
+        clearStatus(actionStatus);
+        requestsCard.classList.add('hidden');
+        keyCard.classList.remove('hidden');
+      });
+
+      refreshBtn.addEventListener('click', () => {
+        clearStatus(actionStatus);
+        loadRequests();
+      });
+
+      if (getAdminKey()) {
+        keyCard.classList.add('hidden');
+        requestsCard.classList.remove('hidden');
+        loadRequests();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304b8e">
+  <meta name="description" content="TR Rankings - Data Submission Portal for Students and University Visitors">
+  <title>TR Rankings | Data Submission Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="portal-app">
+  <div class="auth-split" id="loginView">
+    <aside class="auth-brand-panel" aria-label="TR Rankings portal overview">
+      <a class="auth-brand-logo" href="../index.html" aria-label="Visit TR Rankings website">
+        <img src="../TR_logo.png" alt="TR Rankings Logo" width="48" height="48">
+        <span>
+          <strong>TR RANKINGS</strong>
+          <small>INSTITUTIONAL PORTAL</small>
+        </span>
+      </a>
+
+      <div class="auth-brand-copy">
+        <p class="auth-kicker">Official Data Gateway</p>
+        <h2>Your gateway to <em>global academic</em> recognition.</h2>
+        <p>Manage your university profile, coordinate data controllers, submit annual ranking metrics, and download verified PDF summaries — all in one focused workspace.</p>
+
+        <ul class="auth-perks">
+          <li><span class="auth-perk-dot" aria-hidden="true">✓</span>7 transparent evaluation pillars totaling 100%</li>
+          <li><span class="auth-perk-dot" aria-hidden="true">✓</span>Annual draft saving &amp; real-time completion tracking</li>
+          <li><span class="auth-perk-dot" aria-hidden="true">✓</span>One-click PDF export for every ranking cycle</li>
+        </ul>
+      </div>
+
+      <div class="auth-website-card">
+        <div>
+          <strong>New to TR Rankings?</strong>
+          <span>Explore our launch countdown, methodology &amp; global framework.</span>
+        </div>
+        <a class="auth-visit-btn" href="../index.html">Visit Website <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-form-inner">
+        <a class="auth-mobile-home" href="../index.html">← Visit TR Rankings Website</a>
+        <h1 class="login-title">Welcome back</h1>
+        <p class="login-subtitle">Sign in with your institutional credentials to open the portal.</p>
+
+        <div class="portal-card">
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" autocomplete="email" required placeholder="your.email@university.edu">
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password">
+            </div>
+            <div class="fallback-note demo-note">
+              Demo access: <strong>demo@trranking.com</strong> / <strong>demo123</strong>
+            </div>
+            <button type="submit" class="btn-primary btn-block">Login to Portal</button>
+          </form>
+
+          <div class="forgot-password-link" id="loginLinks">
+            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            &nbsp;·&nbsp;
+            <a href="#" id="requestAccessLink">Request Access</a>
+          </div>
+
+          <form id="requestForm" class="hidden">
+            <div class="form-group">
+              <label for="reqName">Full Name</label>
+              <input type="text" id="reqName" autocomplete="name" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label for="reqEmail">Email</label>
+              <input type="email" id="reqEmail" autocomplete="email" required placeholder="name@institution.edu">
+            </div>
+            <div class="form-group">
+              <label for="reqInstitution">Institution</label>
+              <input type="text" id="reqInstitution" autocomplete="organization" required placeholder="University or organization">
+            </div>
+            <div class="form-group">
+              <label for="reqRole">Role</label>
+              <select id="reqRole" required>
+                <option value="student">Student</option>
+                <option value="visitor">University Visitor</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary btn-block">Submit Access Request</button>
+            <button type="button" id="backToLoginBtn" class="btn-secondary btn-block btn-mt">Back to Login</button>
+          </form>
+
+          <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="fallback-note">
+          Need help with credentials? Contact <a href="mailto:admin@trranking.com">admin@trranking.com</a>
+        </div>
+
+        <div class="auth-mini-links">
+          <a href="../index.html">← Visit Website</a>
+          <a href="../index.html#students">Methodology</a>
+          <a href="../about.html">About TR Rankings</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="questionnaire-layout hidden" id="dashboardView">
+    <aside class="sidebar" aria-label="Portal menu">
+      <div class="sidebar-top">
+        <a class="sidebar-brand" href="../index.html" aria-label="Visit TR Rankings website">
+          <img src="../TR_logo.png" alt="TR Rankings Logo" width="38" height="38">
+          <span>
+            <strong>TR RANKINGS</strong>
+            <small>DATA PORTAL</small>
+          </span>
+        </a>
+        <h2>MENU</h2>
+        <a href="#panel-profile" class="sidebar-link active" data-panel="profile" aria-current="true">
+          <span class="sidebar-link-icon" aria-hidden="true">👤</span>
+          Profile
+        </a>
+        <a href="#panel-contacts" class="sidebar-link" data-panel="contacts">
+          <span class="sidebar-link-icon" aria-hidden="true">👥</span>
+          Contact List
+        </a>
+        <a href="#panel-data-submission" class="sidebar-link" data-panel="data-submission">
+          <span class="sidebar-link-icon" aria-hidden="true">📝</span>
+          Data Submission
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link">
+          <span class="sidebar-link-icon" aria-hidden="true">🌐</span>
+          Visit Website
+        </a>
+        <a href="#" class="sidebar-link" id="logoutLink">
+          <span class="sidebar-link-icon" aria-hidden="true">🚪</span>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Profile Panel -->
+      <div class="content-panel active" id="panel-profile">
+        <h1>Profile</h1>
+        <p>Manage your institutional profile information.</p>
+
+        <div class="form-section">
+          <h3>Institution Information</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="institutionName">Institution Name</label>
+              <input type="text" id="institutionName" placeholder="Enter institution name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="institutionType">Institution Type</label>
+                <select id="institutionType">
+                  <option value="">Select type</option>
+                  <option value="public">Public University</option>
+                  <option value="private">Private University</option>
+                  <option value="college">College</option>
+                  <option value="institute">Institute</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="Enter full address"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="website">Website</label>
+                <input type="url" id="website" placeholder="https://">
+              </div>
+              <div class="form-group">
+                <label for="establishedYear">Year Established</label>
+                <input type="number" id="establishedYear" placeholder="e.g., 1900" min="1000" max="2027">
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Save Profile</button>
+          </form>
+          <div id="profileStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Contact List Panel -->
+      <div class="content-panel" id="panel-contacts">
+        <div class="panel-header-row">
+          <div>
+            <h1>Contact List</h1>
+            <p>Manage authorized university representatives such as data controllers, coordinators, and institutional leads.</p>
+          </div>
+          <span class="sub-stat-pill" id="contactsCountPill"><strong>0</strong> Contacts</span>
+        </div>
+
+        <div class="form-section">
+          <h3 id="contactFormHeading">Add University Contact</h3>
+          <form id="portalContactForm">
+            <div class="form-group">
+              <label for="cDisplayName">Display Name <span style="font-weight:400; color:var(--muted);">(optional — defaults to First + Last Name)</span></label>
+              <input type="text" id="cDisplayName" placeholder="e.g., Dr. Elena Vance">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cFirstName">First Name<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="text" id="cFirstName" required placeholder="e.g., Elena">
+              </div>
+              <div class="form-group">
+                <label for="cLastName">Last Name<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="text" id="cLastName" required placeholder="e.g., Vance">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cEmail">Email Address<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="email" id="cEmail" required placeholder="name@university.edu">
+              </div>
+              <div class="form-group">
+                <label for="cPhone">Phone Number<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="tel" id="cPhone" required placeholder="e.g., +91 98765 43210">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cRole">Role in University<span class="req-star" aria-hidden="true">*</span></label>
+              <select id="cRole" required>
+                <option value="">Select role</option>
+                <option value="Data Controller">Data Controller</option>
+                <option value="Coordinator">Coordinator</option>
+                <option value="Institutional Research Lead">Institutional Research Lead</option>
+                <option value="Provost / Vice Chancellor">Provost / Vice Chancellor</option>
+                <option value="Dean">Dean</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="IT / API Administrator">IT / API Administrator</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-footer-bar">
+              <button type="submit" class="btn-submit" id="saveContactBtn">Add Contact</button>
+              <button type="button" class="btn-secondary hidden" id="cancelContactEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+          <div id="contactStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="admin-card">
+          <div class="contacts-toolbar">
+            <h2 style="margin:0; font-size:18px; color:var(--royal-deep);">Saved Contacts</h2>
+            <select id="contactRoleFilter" aria-label="Filter contacts by university role">
+              <option value="all">All Roles</option>
+              <option value="Data Controller">Data Controller</option>
+              <option value="Coordinator">Coordinator</option>
+              <option value="Institutional Research Lead">Institutional Research Lead</option>
+              <option value="Provost / Vice Chancellor">Provost / Vice Chancellor</option>
+              <option value="Dean">Dean</option>
+              <option value="Data Analyst">Data Analyst</option>
+              <option value="IT / API Administrator">IT / API Administrator</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" aria-label="University contacts directory">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Email</th>
+                  <th>Phone Number</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Submission Panel (List View + Questionnaire Edit View) -->
+      <div class="content-panel" id="panel-data-submission">
+        <!-- SUBMISSIONS LIST VIEW -->
+        <div id="submissionsListView">
+          <div class="panel-header-row">
+            <div>
+              <h1>Data Submission</h1>
+              <p>Review annual ranking submissions, edit drafts, or download PDF summaries (one row per cycle year).</p>
+            </div>
+            <div class="new-year-inline">
+              <select id="newYearSelect" aria-label="Select ranking year to add"></select>
+              <button type="button" class="btn-primary btn-sm" id="addYearBtn">+ New Cycle</button>
+            </div>
+          </div>
+
+          <div class="sub-stats" id="submissionStats"></div>
+
+          <div class="admin-card">
+            <div class="table-wrap">
+              <table class="admin-table" aria-label="Annual data submissions">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Ranking Cycle</th>
+                    <th>Last Updated</th>
+                    <th>Completion</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="submissionsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="listStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- QUESTIONNAIRE FORM VIEW -->
+        <div id="submissionFormView" class="hidden">
+          <div class="form-topbar">
+            <button type="button" class="back-link-btn" id="backToListBtn">← Back to Submissions List</button>
+            <span id="activeCycleBadge" class="badge draft">Draft</span>
+          </div>
+
+          <h1 id="formCycleTitle">Data Submission — 2028 Cycle</h1>
+          <p id="formCycleSubtitle">Complete all 9 required questions to enable final submission, or save your progress as a draft anytime.</p>
+
+          <div class="q-progress-card" role="region" aria-label="Questionnaire completion progress">
+            <div class="q-progress-top">
+              <strong id="qProgressLabel">0 of 9 questions answered</strong>
+              <span id="qProgressPercent">0%</span>
+            </div>
+            <div class="q-progress-track">
+              <div class="q-progress-fill" id="qProgressFill"></div>
+            </div>
+            <p class="q-progress-hint" id="qProgressHint">Complete all 9 required fields to enable Submit Questionnaire.</p>
+          </div>
+
+          <form id="questionnaireForm" novalidate>
+            <div class="form-section">
+              <h3>Section 1: Basic Information</h3>
+              <div class="form-group">
+                <label for="q1">1. What is your institution's total student enrollment?<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q1" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q1"></span>
+              </div>
+              <div class="form-group">
+                <label for="q2">2. How many full-time faculty members does your institution have?<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q2" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q2"></span>
+              </div>
+              <div class="form-group">
+                <label for="q3">3. What is the total number of academic programs offered?<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q3" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q3"></span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Section 2: Research Output</h3>
+              <div class="form-group">
+                <label for="q4">4. Number of research publications in the last 5 years:<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q4" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q4"></span>
+              </div>
+              <div class="form-group">
+                <label for="q5">5. Total research funding received (in USD):<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q5" required placeholder="Enter amount" min="0">
+                <span class="field-error" id="err-q5"></span>
+              </div>
+              <div class="form-group">
+                <label for="q6">6. Number of research collaborations with international institutions:<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q6" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q6"></span>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Section 3: Internationalization</h3>
+              <div class="form-group">
+                <label for="q7">7. Percentage of international students:<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q7" required placeholder="Enter percentage (0–100)" min="0" max="100" step="0.1">
+                <span class="field-error" id="err-q7"></span>
+              </div>
+              <div class="form-group">
+                <label for="q8">8. Percentage of international faculty:<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q8" required placeholder="Enter percentage (0–100)" min="0" max="100" step="0.1">
+                <span class="field-error" id="err-q8"></span>
+              </div>
+              <div class="form-group">
+                <label for="q9">9. Number of exchange programs active:<span class="req-star" aria-hidden="true">*</span></label>
+                <input type="number" id="q9" required placeholder="Enter number" min="0" step="1">
+                <span class="field-error" id="err-q9"></span>
+              </div>
+            </div>
+
+            <div class="form-footer-bar">
+              <button type="submit" class="btn-submit" id="questionnaireSubmitBtn" disabled>Submit Questionnaire</button>
+              <button type="button" class="btn-secondary" id="saveDraftBtn">Save as Draft</button>
+              <button type="button" class="btn-secondary" id="formDownloadPdfBtn">Download PDF</button>
+            </div>
+            <div id="questionnaireStatus" class="status-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+      <div class="portal-footnote">
+        <span>© <span id="year"></span> TR Global Rankings · Institutional Portal</span>
+        <span><a href="../index.html">Visit Website</a> · <a href="mailto:admin@trranking.com">admin@trranking.com</a></span>
+      </div>
+    </main>
+  </div>
+  <script src="../script.js"></script>
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://jeaxzurnvuyzuernqovj.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_WfNTASFUCg9jXx4wXkJwug_lvU0Uh1U';
+      const SUBMISSIONS_STORAGE_KEY = 'tr_portal_submissions_v1';
+      const CONTACTS_STORAGE_KEY = 'tr_portal_contacts_v1';
+
+      const DEFAULT_DEMO_CONTACTS = [
+        {
+          id: 'c-demo-1',
+          displayName: 'Dr. Elena Vance',
+          firstName: 'Elena',
+          lastName: 'Vance',
+          email: 'e.vance@university.edu',
+          phone: '+44 131 555 0142',
+          role: 'Data Controller'
+        },
+        {
+          id: 'c-demo-2',
+          displayName: 'Rajesh Mehta',
+          firstName: 'Rajesh',
+          lastName: 'Mehta',
+          email: 'r.mehta@university.edu',
+          phone: '+91 98480 22190',
+          role: 'Coordinator'
+        },
+        {
+          id: 'c-demo-3',
+          displayName: 'Camille Dubois',
+          firstName: 'Camille',
+          lastName: 'Dubois',
+          email: 'c.dubois@university.edu',
+          phone: '+1 514 555 0189',
+          role: 'Institutional Research Lead'
+        }
+      ];
+
+      const DEMO_MODE = true;
+      const DEMO_CREDENTIALS = {
+        email: 'demo@trranking.com',
+        password: 'demo123'
+      };
+
+      const PROFILE_FIELDS = {
+        'Institution Name': 'institutionName',
+        'Institution Type': 'institutionType',
+        'Country': 'country',
+        'Address': 'address',
+        'Website': 'website',
+        'Year Established': 'establishedYear'
+      };
+
+      const QUESTIONNAIRE_SCHEMA = [
+        { id: 'q1', label: 'Student Enrollment', section: 'Basic Information', question: '1. Total student enrollment' },
+        { id: 'q2', label: 'Full-Time Faculty', section: 'Basic Information', question: '2. Full-time faculty members' },
+        { id: 'q3', label: 'Academic Programs', section: 'Basic Information', question: '3. Total academic programs offered' },
+        { id: 'q4', label: 'Research Publications (5 yrs)', section: 'Research Output', question: '4. Research publications (last 5 years)' },
+        { id: 'q5', label: 'Research Funding (USD)', section: 'Research Output', question: '5. Total research funding (USD)' },
+        { id: 'q6', label: 'International Collaborations', section: 'Research Output', question: '6. International research collaborations' },
+        { id: 'q7', label: 'International Students %', section: 'Internationalization', question: '7. Percentage of international students (%)' },
+        { id: 'q8', label: 'International Faculty %', section: 'Internationalization', question: '8. Percentage of international faculty (%)' },
+        { id: 'q9', label: 'Exchange Programs', section: 'Internationalization', question: '9. Active exchange programs' }
+      ];
+
+      // Seeded demo records (one row per ranking year)
+      const DEFAULT_DEMO_SUBMISSIONS = [
+        {
+          year: 2028,
+          cycle: 'TR World University Rankings 2028',
+          status: 'draft',
+          updatedAt: '2026-12-20T09:15:00Z',
+          answers: {
+            q1: '24500',
+            q2: '1420',
+            q3: '118',
+            q4: '4850',
+            q5: '38200000',
+            q6: '',
+            q7: '',
+            q8: '',
+            q9: ''
+          }
+        },
+        {
+          year: 2027,
+          cycle: 'TR World University Rankings 2027',
+          status: 'submitted',
+          updatedAt: '2026-06-18T14:42:00Z',
+          answers: {
+            q1: '23800',
+            q2: '1380',
+            q3: '112',
+            q4: '4520',
+            q5: '34900000',
+            q6: '146',
+            q7: '14.5',
+            q8: '11.2',
+            q9: '48'
+          }
+        },
+        {
+          year: 2026,
+          cycle: 'TR World University Rankings 2026',
+          status: 'published',
+          updatedAt: '2025-06-22T11:05:00Z',
+          answers: {
+            q1: '22950',
+            q2: '1310',
+            q3: '106',
+            q4: '4110',
+            q5: '31400000',
+            q6: '132',
+            q7: '13.1',
+            q8: '10.4',
+            q9: '44'
+          }
+        },
+        {
+          year: 2025,
+          cycle: 'TR World University Rankings 2025',
+          status: 'published',
+          updatedAt: '2024-06-29T16:30:00Z',
+          answers: {
+            q1: '21700',
+            q2: '1245',
+            q3: '98',
+            q4: '3690',
+            q5: '28600000',
+            q6: '118',
+            q7: '11.8',
+            q8: '9.6',
+            q9: '39'
+          }
+        }
+      ];
+
+      const statusMsg = document.getElementById('statusMsg');
+      const pStatus = document.getElementById('profileStatus');
+      const listStatus = document.getElementById('listStatus');
+      const qStatus = document.getElementById('questionnaireStatus');
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const loginLinks = document.getElementById('loginLinks');
+      const requestForm = document.getElementById('requestForm');
+      const backToLoginBtn = document.getElementById('backToLoginBtn');
+      const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+      const requestAccessLink = document.getElementById('requestAccessLink');
+
+      const submissionsListView = document.getElementById('submissionsListView');
+      const submissionFormView = document.getElementById('submissionFormView');
+      const submissionsTableBody = document.getElementById('submissionsTableBody');
+      const submissionStats = document.getElementById('submissionStats');
+      const newYearSelect = document.getElementById('newYearSelect');
+      const addYearBtn = document.getElementById('addYearBtn');
+      const backToListBtn = document.getElementById('backToListBtn');
+      const activeCycleBadge = document.getElementById('activeCycleBadge');
+      const formCycleTitle = document.getElementById('formCycleTitle');
+      const formCycleSubtitle = document.getElementById('formCycleSubtitle');
+      const questionnaireForm = document.getElementById('questionnaireForm');
+      const questionnaireSubmitBtn = document.getElementById('questionnaireSubmitBtn');
+      const saveDraftBtn = document.getElementById('saveDraftBtn');
+      const formDownloadPdfBtn = document.getElementById('formDownloadPdfBtn');
+      const qProgressLabel = document.getElementById('qProgressLabel');
+      const qProgressPercent = document.getElementById('qProgressPercent');
+      const qProgressFill = document.getElementById('qProgressFill');
+      const qProgressHint = document.getElementById('qProgressHint');
+
+      let submissions = [];
+      let activeYear = null;
+
+      const sb = window.supabase && typeof window.supabase.createClient === 'function'
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      function setStatus(el, text, isError = false) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = `status-msg show ${isError ? 'err' : 'ok'}`;
+      }
+
+      function clearStatus(el) {
+        if (!el) return;
+        el.textContent = '';
+        el.className = 'status-msg';
+      }
+
+      function isDemoLoggedIn() {
+        try {
+          return localStorage.getItem('demo_session') === 'active';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getSavedProfile() {
+        try {
+          return JSON.parse(localStorage.getItem('institution_profile') || '{}');
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function loadSubmissions() {
+        try {
+          const raw = localStorage.getItem(SUBMISSIONS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (err) {
+          console.error('Error loading submissions:', err);
+        }
+        const seeded = JSON.parse(JSON.stringify(DEFAULT_DEMO_SUBMISSIONS));
+        saveSubmissions(seeded);
+        return seeded;
+      }
+
+      function saveSubmissions(list) {
+        try {
+          localStorage.setItem(SUBMISSIONS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.error('Error saving submissions:', err);
+        }
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        } catch (err) {
+          return '—';
+        }
+      }
+
+      function countAnswered(answers) {
+        if (!answers) return 0;
+        return QUESTIONNAIRE_SCHEMA.filter(
+          (q) => String(answers[q.id] ?? '').trim() !== ''
+        ).length;
+      }
+
+      function createSvgIcon(pathD) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '17');
+        svg.setAttribute('height', '17');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.innerHTML = pathD;
+        return svg;
+      }
+
+      // Zero-dependency PDF 1.4 generator (works offline on file:// too)
+      function pdfEscape(text) {
+        return String(text ?? '')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/\\/g, '\\\\')
+          .replace(/\(/g, '\\(')
+          .replace(/\)/g, '\\)');
+      }
+
+      function buildSubmissionPdf(record) {
+        const profile = getSavedProfile();
+        const instName = profile['Institution Name'] || (isDemoLoggedIn() ? 'Demo University (Sample)' : 'Unnamed Institution');
+        const instMeta = [
+          profile['Institution Type'] ? `Type: ${profile['Institution Type']}` : '',
+          profile['Country'] ? `Country: ${profile['Country']}` : '',
+          profile['Year Established'] ? `Est. ${profile['Year Established']}` : ''
+        ].filter(Boolean).join('  |  ') || 'Institutional profile not yet completed';
+
+        const cmds = [];
+        const addText = (font, size, x, y, str, r = 0.09, g = 0.14, b = 0.24) => {
+          cmds.push(`${r.toFixed(2)} ${g.toFixed(2)} ${b.toFixed(2)} rg`);
+          cmds.push(`BT /${font} ${size} Tf ${x} ${y} Td (${pdfEscape(str)}) Tj ET`);
+        };
+        const addRect = (x, y, w, h, r, g, b) => {
+          cmds.push(`${r.toFixed(2)} ${g.toFixed(2)} ${b.toFixed(2)} rg`);
+          cmds.push(`${x} ${y} ${w} ${h} re f`);
+        };
+
+        // Header banner (#304B8E)
+        addRect(0, 756, 612, 86, 0.19, 0.29, 0.56);
+        addText('F2', 20, 44, 804, 'TR RANKINGS', 1, 1, 1);
+        addText('F1', 10, 44, 786, 'INSTITUTIONAL DATA SUBMISSION SUMMARY', 0.51, 0.84, 0.92);
+        addText('F2', 14, 445, 804, `CYCLE ${record.year}`, 0.94, 0.94, 0.88);
+        addText('F1', 10, 445, 786, `STATUS: ${String(record.status || 'draft').toUpperCase()}`, 0.51, 0.84, 0.92);
+
+        // Institution Info Card
+        addRect(44, 672, 524, 64, 0.94, 0.94, 0.88);
+        addText('F2', 13, 58, 714, instName, 0.11, 0.18, 0.37);
+        addText('F1', 9.5, 58, 697, instMeta, 0.32, 0.38, 0.48);
+        addText('F1', 9.5, 58, 682, `Cycle: ${record.cycle}   |   Last Updated: ${formatDate(record.updatedAt)}   |   Completed: ${countAnswered(record.answers)}/9`, 0.32, 0.38, 0.48);
+
+        // Table Header
+        let y = 636;
+        addRect(44, y - 6, 524, 24, 0.27, 0.53, 0.74);
+        addText('F2', 9.5, 56, y + 3, 'QUESTION / METRIC', 1, 1, 1);
+        addText('F2', 9.5, 420, y + 3, 'SUBMITTED VALUE', 1, 1, 1);
+        y -= 30;
+
+        let lastSection = '';
+        QUESTIONNAIRE_SCHEMA.forEach((item, index) => {
+          if (item.section !== lastSection) {
+            lastSection = item.section;
+            addRect(44, y - 4, 524, 20, 0.90, 0.96, 0.98);
+            addText('F2', 9.5, 56, y + 2, item.section.toUpperCase(), 0.19, 0.29, 0.56);
+            y -= 26;
+          }
+          if (index % 2 === 1) {
+            addRect(44, y - 5, 524, 21, 0.97, 0.97, 0.96);
+          }
+          const rawVal = record.answers ? String(record.answers[item.id] ?? '').trim() : '';
+          const displayVal = rawVal !== '' ? rawVal : 'Not provided';
+          addText('F1', 9.5, 56, y + 2, item.question, 0.14, 0.20, 0.32);
+          addText(rawVal !== '' ? 'F2' : 'F1', 9.5, 420, y + 2, displayVal, rawVal !== '' ? 0.11 : 0.45, rawVal !== '' ? 0.18 : 0.48, rawVal !== '' ? 0.37 : 0.55);
+          cmds.push('0.85 0.85 0.80 RG 0.5 w');
+          cmds.push(`44 ${y - 6} m 568 ${y - 6} l S`);
+          y -= 24;
+        });
+
+        // Footer
+        cmds.push('0.75 0.78 0.82 RG 0.6 w');
+        cmds.push('44 62 m 568 62 l S');
+        addText('F1', 8.5, 44, 46, 'Generated by TR Rankings Data Submission Portal  |  trranking.com', 0.38, 0.44, 0.52);
+        addText('F1', 8.5, 440, 46, `Exported: ${formatDate(new Date().toISOString())}`, 0.38, 0.44, 0.52);
+
+        const stream = cmds.join('\n');
+        const objects = [
+          '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+          '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+          '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+          '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+          `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+        ];
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        objects.forEach((obj) => {
+          offsets.push(pdf.length);
+          pdf += obj;
+        });
+        const xrefOffset = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i <= objects.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+        return new Blob([pdf], { type: 'application/pdf' });
+      }
+
+      function downloadSubmissionPdf(record) {
+        const blob = buildSubmissionPdf(record);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `TR-Rankings-Submission-${record.year}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function renderYearOptions() {
+        const existing = new Set(submissions.map((s) => Number(s.year)));
+        const candidateYears = [2030, 2029, 2028, 2027, 2026, 2025, 2024];
+        newYearSelect.innerHTML = '';
+        let count = 0;
+        candidateYears.forEach((yr) => {
+          if (!existing.has(yr)) {
+            const opt = document.createElement('option');
+            opt.value = String(yr);
+            opt.textContent = `${yr} Cycle`;
+            newYearSelect.appendChild(opt);
+            count += 1;
+          }
+        });
+        newYearSelect.disabled = count === 0;
+        addYearBtn.disabled = count === 0;
+        if (count === 0) {
+          const opt = document.createElement('option');
+          opt.textContent = 'All years added';
+          newYearSelect.appendChild(opt);
+        }
+      }
+
+      function renderSubmissionsList() {
+        const sorted = [...submissions].sort((a, b) => Number(b.year) - Number(a.year));
+        const counts = { published: 0, submitted: 0, draft: 0 };
+        sorted.forEach((s) => {
+          const k = (s.status || 'draft').toLowerCase();
+          if (counts[k] !== undefined) counts[k] += 1;
+        });
+
+        submissionStats.innerHTML = '';
+        [
+          ['Total Cycles', sorted.length],
+          ['Published', counts.published],
+          ['Submitted', counts.submitted],
+          ['Draft', counts.draft]
+        ].forEach(([label, val]) => {
+          const pill = document.createElement('span');
+          pill.className = 'sub-stat-pill';
+          const num = document.createElement('strong');
+          num.textContent = String(val);
+          pill.append(num, ` ${label}`);
+          submissionStats.appendChild(pill);
+        });
+
+        submissionsTableBody.innerHTML = '';
+        sorted.forEach((record) => {
+          const tr = document.createElement('tr');
+          const answered = countAnswered(record.answers);
+          const pct = Math.round((answered / QUESTIONNAIRE_SCHEMA.length) * 100);
+          const statusKey = (record.status || 'draft').toLowerCase();
+
+          // Year
+          const tdYear = document.createElement('td');
+          const yearPill = document.createElement('span');
+          yearPill.className = 'year-pill';
+          yearPill.textContent = String(record.year);
+          tdYear.appendChild(yearPill);
+
+          // Cycle
+          const tdCycle = document.createElement('td');
+          const cycleStrong = document.createElement('strong');
+          cycleStrong.textContent = record.cycle;
+          tdCycle.appendChild(cycleStrong);
+
+          // Updated
+          const tdUpdated = document.createElement('td');
+          tdUpdated.textContent = formatDate(record.updatedAt);
+
+          // Progress
+          const tdProgress = document.createElement('td');
+          const mini = document.createElement('div');
+          mini.className = 'mini-progress';
+          const track = document.createElement('div');
+          track.className = 'mini-progress-track';
+          const fill = document.createElement('div');
+          fill.className = 'mini-progress-fill';
+          fill.style.width = `${pct}%`;
+          track.appendChild(fill);
+          const label = document.createElement('span');
+          label.textContent = `${answered}/${QUESTIONNAIRE_SCHEMA.length}`;
+          mini.append(track, label);
+          tdProgress.appendChild(mini);
+
+          // Status
+          const tdStatus = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = `badge ${statusKey}`;
+          badge.textContent = statusKey.charAt(0).toUpperCase() + statusKey.slice(1);
+          tdStatus.appendChild(badge);
+
+          // Actions (Edit + Download PDF)
+          const tdActions = document.createElement('td');
+          const actions = document.createElement('div');
+          actions.className = 'icon-actions';
+
+          const isLocked = statusKey === 'submitted' || statusKey === 'published';
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn';
+          editBtn.disabled = isLocked;
+          const editLabel = isLocked
+            ? `Locked — ${statusKey} records cannot be edited`
+            : `Edit ${record.year} submission`;
+          editBtn.title = editLabel;
+          editBtn.setAttribute('aria-label', editLabel);
+          editBtn.appendChild(createSvgIcon('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'));
+          if (!isLocked) {
+            editBtn.addEventListener('click', () => openSubmissionEditor(record.year));
+          }
+
+          const pdfBtn = document.createElement('button');
+          pdfBtn.type = 'button';
+          pdfBtn.className = 'icon-btn pdf-btn';
+          pdfBtn.title = `Download ${record.year} PDF`;
+          pdfBtn.setAttribute('aria-label', `Download ${record.year} submission as PDF`);
+          pdfBtn.appendChild(createSvgIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'));
+          pdfBtn.addEventListener('click', () => {
+            downloadSubmissionPdf(record);
+            setStatus(listStatus, `Downloaded TR-Rankings-Submission-${record.year}.pdf`);
+          });
+
+          actions.append(editBtn, pdfBtn);
+          tdActions.appendChild(actions);
+
+          tr.append(tdYear, tdCycle, tdUpdated, tdProgress, tdStatus, tdActions);
+          submissionsTableBody.appendChild(tr);
+        });
+
+        renderYearOptions();
+      }
+
+      function readFormAnswers() {
+        const answers = {};
+        QUESTIONNAIRE_SCHEMA.forEach(({ id }) => {
+          const el = document.getElementById(id);
+          answers[id] = el ? el.value.trim() : '';
+        });
+        return answers;
+      }
+
+      function updateFormProgress() {
+        const total = QUESTIONNAIRE_SCHEMA.length;
+        let validCount = 0;
+
+        QUESTIONNAIRE_SCHEMA.forEach(({ id }) => {
+          const input = document.getElementById(id);
+          const errEl = document.getElementById(`err-${id}`);
+          if (!input) return;
+
+          const val = input.value.trim();
+          let errText = '';
+
+          if (val !== '') {
+            if (!input.checkValidity()) {
+              if (input.validity.rangeUnderflow) errText = `Value must be at least ${input.min}.`;
+              else if (input.validity.rangeOverflow) errText = `Value cannot exceed ${input.max}.`;
+              else errText = 'Please enter a valid number.';
+            } else {
+              validCount += 1;
+            }
+          }
+
+          input.classList.toggle('input-invalid', Boolean(errText));
+          if (errEl) {
+            errEl.textContent = errText;
+            errEl.classList.toggle('show', Boolean(errText));
+          }
+        });
+
+        const pct = Math.round((validCount / total) * 100);
+        qProgressLabel.textContent = `${validCount} of ${total} questions answered`;
+        qProgressPercent.textContent = `${pct}%`;
+        qProgressFill.style.width = `${pct}%`;
+
+        const allValid = validCount === total;
+        questionnaireSubmitBtn.disabled = !allValid;
+
+        if (allValid) {
+          qProgressHint.textContent = 'All 9 questions are completed and valid. Ready to submit!';
+          qProgressHint.classList.add('ready');
+        } else {
+          const remaining = total - validCount;
+          qProgressHint.textContent = `Complete all ${total} required fields to enable Submit Questionnaire (${remaining} remaining).`;
+          qProgressHint.classList.remove('ready');
+        }
+      }
+
+      function openSubmissionEditor(year) {
+        const record = submissions.find((s) => Number(s.year) === Number(year));
+        if (!record) return;
+        const statusKey = (record.status || 'draft').toLowerCase();
+        if (statusKey === 'submitted' || statusKey === 'published') {
+          setStatus(listStatus, `${record.year} record is ${statusKey} and cannot be edited. You can still download the PDF.`, true);
+          return;
+        }
+        activeYear = Number(record.year);
+
+        activeCycleBadge.className = `badge ${statusKey}`;
+        activeCycleBadge.textContent = statusKey.charAt(0).toUpperCase() + statusKey.slice(1);
+        formCycleTitle.textContent = `Data Submission — ${record.year} Cycle`;
+        formCycleSubtitle.textContent = statusKey === 'published'
+          ? 'This cycle is published. Changes saved here will update your local draft copy.'
+          : statusKey === 'submitted'
+            ? 'This cycle has been submitted. You can review your answers, download the PDF, or save edits.'
+            : 'Complete all 9 required questions to enable final submission, or save your progress as a draft anytime.';
+
+        QUESTIONNAIRE_SCHEMA.forEach(({ id }) => {
+          const el = document.getElementById(id);
+          if (el) el.value = record.answers ? (record.answers[id] ?? '') : '';
+        });
+
+        clearStatus(qStatus);
+        clearStatus(listStatus);
+        submissionsListView.classList.add('hidden');
+        submissionFormView.classList.remove('hidden');
+        updateFormProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showListView() {
+        submissionFormView.classList.add('hidden');
+        submissionsListView.classList.remove('hidden');
+        clearStatus(qStatus);
+        renderSubmissionsList();
+      }
+
+      function getActiveRecord() {
+        return submissions.find((s) => Number(s.year) === Number(activeYear));
+      }
+
+      // Live progress & validation listeners
+      QUESTIONNAIRE_SCHEMA.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateFormProgress);
+          el.addEventListener('change', updateFormProgress);
+        }
+      });
+
+      backToListBtn.addEventListener('click', showListView);
+
+      addYearBtn.addEventListener('click', () => {
+        const year = Number(newYearSelect.value);
+        if (!year || submissions.some((s) => Number(s.year) === year)) return;
+        const blankAnswers = {};
+        QUESTIONNAIRE_SCHEMA.forEach(({ id }) => { blankAnswers[id] = ''; });
+        submissions.push({
+          year,
+          cycle: `TR World University Rankings ${year}`,
+          status: 'draft',
+          updatedAt: new Date().toISOString(),
+          answers: blankAnswers
+        });
+        saveSubmissions(submissions);
+        renderSubmissionsList();
+        openSubmissionEditor(year);
+      });
+
+      saveDraftBtn.addEventListener('click', () => {
+        const record = getActiveRecord();
+        if (!record) return;
+        record.answers = readFormAnswers();
+        record.status = 'draft';
+        record.updatedAt = new Date().toISOString();
+        saveSubmissions(submissions);
+
+        activeCycleBadge.className = 'badge draft';
+        activeCycleBadge.textContent = 'Draft';
+        renderSubmissionsList();
+        setStatus(qStatus, `Draft saved for the ${record.year} ranking cycle.`);
+      });
+
+      formDownloadPdfBtn.addEventListener('click', () => {
+        const record = getActiveRecord();
+        if (!record) return;
+        const snapshot = Object.assign({}, record, {
+          answers: readFormAnswers(),
+          updatedAt: new Date().toISOString()
+        });
+        downloadSubmissionPdf(snapshot);
+        setStatus(qStatus, `Downloaded TR-Rankings-Submission-${record.year}.pdf`);
+      });
+
+      function setRequestMode(openRequest) {
+        loginForm.classList.toggle('hidden', openRequest);
+        loginLinks.classList.toggle('hidden', openRequest);
+        requestForm.classList.toggle('hidden', !openRequest);
+        clearStatus(statusMsg);
+      }
+
+      function showDashboard() {
+        submissions = loadSubmissions();
+        contacts = loadContacts();
+        renderSubmissionsList();
+        renderContactsTable();
+        showListView();
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+      }
+
+      function showLogin() {
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+        clearStatus(statusMsg);
+        clearStatus(pStatus);
+        clearStatus(qStatus);
+        clearStatus(listStatus);
+        clearStatus(contactStatus);
+      }
+
+      // ---- Contact List CRUD (persisted in localStorage) ----
+      const portalContactForm = document.getElementById('portalContactForm');
+      const contactFormHeading = document.getElementById('contactFormHeading');
+      const saveContactBtn = document.getElementById('saveContactBtn');
+      const cancelContactEditBtn = document.getElementById('cancelContactEditBtn');
+      const contactStatus = document.getElementById('contactStatus');
+      const contactsTableBody = document.getElementById('contactsTableBody');
+      const contactsCountPill = document.getElementById('contactsCountPill');
+      const contactRoleFilter = document.getElementById('contactRoleFilter');
+
+      let contacts = [];
+      let editingContactId = null;
+
+      function loadContacts() {
+        try {
+          const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          console.error('Error loading contacts:', err);
+        }
+        const seeded = JSON.parse(JSON.stringify(DEFAULT_DEMO_CONTACTS));
+        saveContacts(seeded);
+        return seeded;
+      }
+
+      function saveContacts(list) {
+        try {
+          localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.error('Error saving contacts:', err);
+        }
+      }
+
+      function resetContactForm() {
+        portalContactForm.reset();
+        editingContactId = null;
+        contactFormHeading.textContent = 'Add University Contact';
+        saveContactBtn.textContent = 'Add Contact';
+        cancelContactEditBtn.classList.add('hidden');
+      }
+
+      function startEditContact(contact) {
+        editingContactId = contact.id;
+        document.getElementById('cDisplayName').value = contact.displayName || '';
+        document.getElementById('cFirstName').value = contact.firstName || '';
+        document.getElementById('cLastName').value = contact.lastName || '';
+        document.getElementById('cEmail').value = contact.email || '';
+        document.getElementById('cPhone').value = contact.phone || '';
+        document.getElementById('cRole').value = contact.role || '';
+        contactFormHeading.textContent = `Edit Contact — ${contact.displayName}`;
+        saveContactBtn.textContent = 'Update Contact';
+        cancelContactEditBtn.classList.remove('hidden');
+        clearStatus(contactStatus);
+        portalContactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function renderContactsTable() {
+        const filterVal = contactRoleFilter.value;
+        const filtered = filterVal === 'all'
+          ? contacts
+          : contacts.filter((c) => c.role === filterVal);
+
+        contactsCountPill.innerHTML = '';
+        const countStrong = document.createElement('strong');
+        countStrong.textContent = String(contacts.length);
+        contactsCountPill.append(countStrong, contacts.length === 1 ? ' Contact' : ' Contacts');
+
+        contactsTableBody.innerHTML = '';
+        if (!filtered.length) {
+          const emptyTr = document.createElement('tr');
+          const emptyTd = document.createElement('td');
+          emptyTd.colSpan = 7;
+          emptyTd.className = 'muted-note';
+          emptyTd.textContent = filterVal === 'all'
+            ? 'No contacts added yet. Use the form above to add your first university representative.'
+            : `No contacts found for role "${filterVal}".`;
+          emptyTr.appendChild(emptyTd);
+          contactsTableBody.appendChild(emptyTr);
+          return;
+        }
+
+        filtered.forEach((contact) => {
+          const tr = document.createElement('tr');
+
+          const tdDisplay = document.createElement('td');
+          const displayStrong = document.createElement('strong');
+          displayStrong.textContent = contact.displayName || `${contact.firstName} ${contact.lastName}`.trim();
+          tdDisplay.appendChild(displayStrong);
+
+          const tdFirst = document.createElement('td');
+          tdFirst.textContent = contact.firstName;
+
+          const tdLast = document.createElement('td');
+          tdLast.textContent = contact.lastName;
+
+          const tdEmail = document.createElement('td');
+          const mailLink = document.createElement('a');
+          mailLink.href = `mailto:${contact.email}`;
+          mailLink.style.color = 'var(--royal)';
+          mailLink.style.fontWeight = '600';
+          mailLink.textContent = contact.email;
+          tdEmail.appendChild(mailLink);
+
+          const tdPhone = document.createElement('td');
+          tdPhone.textContent = contact.phone;
+
+          const tdRole = document.createElement('td');
+          const roleBadge = document.createElement('span');
+          roleBadge.className = 'role-pill';
+          roleBadge.textContent = contact.role;
+          tdRole.appendChild(roleBadge);
+
+          const tdActions = document.createElement('td');
+          const actions = document.createElement('div');
+          actions.className = 'icon-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn';
+          editBtn.title = `Edit ${contact.displayName}`;
+          editBtn.setAttribute('aria-label', `Edit ${contact.displayName}`);
+          editBtn.appendChild(createSvgIcon('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'));
+          editBtn.addEventListener('click', () => startEditContact(contact));
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'icon-btn delete-btn';
+          deleteBtn.title = `Delete ${contact.displayName}`;
+          deleteBtn.setAttribute('aria-label', `Delete ${contact.displayName}`);
+          deleteBtn.appendChild(createSvgIcon('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>'));
+          deleteBtn.addEventListener('click', () => {
+            contacts = contacts.filter((c) => c.id !== contact.id);
+            saveContacts(contacts);
+            if (editingContactId === contact.id) resetContactForm();
+            renderContactsTable();
+            setStatus(contactStatus, `Removed ${contact.displayName} from the contact list.`);
+          });
+
+          actions.append(editBtn, deleteBtn);
+          tdActions.appendChild(actions);
+
+          tr.append(tdDisplay, tdFirst, tdLast, tdEmail, tdPhone, tdRole, tdActions);
+          contactsTableBody.appendChild(tr);
+        });
+      }
+
+      contactRoleFilter.addEventListener('change', renderContactsTable);
+      cancelContactEditBtn.addEventListener('click', () => {
+        resetContactForm();
+        clearStatus(contactStatus);
+      });
+
+      portalContactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const firstName = document.getElementById('cFirstName').value.trim();
+        const lastName = document.getElementById('cLastName').value.trim();
+        const customDisplay = document.getElementById('cDisplayName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const phone = document.getElementById('cPhone').value.trim();
+        const role = document.getElementById('cRole').value;
+        const displayName = customDisplay || `${firstName} ${lastName}`.trim();
+
+        if (!firstName || !lastName || !email || !phone || !role) {
+          setStatus(contactStatus, 'Please complete all required contact fields.', true);
+          return;
+        }
+
+        if (editingContactId) {
+          const idx = contacts.findIndex((c) => c.id === editingContactId);
+          if (idx !== -1) {
+            contacts[idx] = { id: editingContactId, displayName, firstName, lastName, email, phone, role };
+          }
+          saveContacts(contacts);
+          resetContactForm();
+          renderContactsTable();
+          setStatus(contactStatus, `Updated contact details for ${displayName}.`);
+        } else {
+          contacts.push({
+            id: `c-${Date.now()}`,
+            displayName,
+            firstName,
+            lastName,
+            email,
+            phone,
+            role
+          });
+          saveContacts(contacts);
+          resetContactForm();
+          renderContactsTable();
+          setStatus(contactStatus, `Added ${displayName} (${role}) to the contact list.`);
+        }
+      });
+
+      backToLoginBtn.addEventListener('click', () => setRequestMode(false));
+
+      requestAccessLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        setRequestMode(true);
+      });
+
+      forgotPasswordLink.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        if (!email) {
+          setStatus(statusMsg, 'Enter your email address above first, then click Forgot Password.', true);
+          document.getElementById('loginEmail').focus();
+          return;
+        }
+        if (DEMO_MODE && email.toLowerCase() === DEMO_CREDENTIALS.email) {
+          setStatus(statusMsg, 'Demo account password is shown below the password field.');
+          return;
+        }
+        if (!sb) {
+          setStatus(statusMsg, 'Please contact admin@trranking.com to reset your password.', true);
+          return;
+        }
+        const { error } = await sb.auth.resetPasswordForEmail(email);
+        if (error) {
+          setStatus(statusMsg, error.message || 'Could not send password reset email.', true);
+        } else {
+          setStatus(statusMsg, 'If an account exists for that email, a password reset link has been sent.');
+        }
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        if (DEMO_MODE && email.toLowerCase() === DEMO_CREDENTIALS.email && password === DEMO_CREDENTIALS.password) {
+          try {
+            localStorage.setItem('demo_session', 'active');
+          } catch (err) {
+            setStatus(statusMsg, 'Please allow site storage in your browser to use the demo login.', true);
+            return;
+          }
+          setStatus(statusMsg, 'Logged in successfully (Demo Mode). Loading portal...');
+          setTimeout(showDashboard, 500);
+          return;
+        }
+
+        if (!sb) {
+          setStatus(statusMsg, 'Authentication service is unavailable. Please try again later.', true);
+          return;
+        }
+
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        try {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) {
+            setStatus(statusMsg, error.message || 'Login failed.', true);
+          } else {
+            setStatus(statusMsg, 'Logged in successfully. Loading portal...');
+            setTimeout(showDashboard, 500);
+          }
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      requestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!sb) {
+          setStatus(statusMsg, 'Backend service is unavailable. Please try again later.', true);
+          return;
+        }
+
+        const submitBtn = requestForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        const payload = {
+          name: document.getElementById('reqName').value.trim(),
+          email: document.getElementById('reqEmail').value.trim(),
+          institution: document.getElementById('reqInstitution').value.trim(),
+          role: document.getElementById('reqRole').value
+        };
+
+        try {
+          const { error } = await sb.from('access_requests').insert(payload);
+          if (error) {
+            setStatus(statusMsg, error.message || 'Could not submit access request.', true);
+          } else {
+            requestForm.reset();
+            setStatus(statusMsg, 'Access request submitted. An administrator will review it.');
+          }
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Sidebar navigation
+      const sidebarLinks = document.querySelectorAll('.sidebar-link[data-panel]');
+      sidebarLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          sidebarLinks.forEach((l) => {
+            l.classList.remove('active');
+            l.removeAttribute('aria-current');
+          });
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'true');
+          document.querySelectorAll('.content-panel').forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `panel-${link.dataset.panel}`);
+          });
+          if (link.dataset.panel === 'data-submission') {
+            showListView();
+          }
+        });
+      });
+
+      // Logout
+      document.getElementById('logoutLink').addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          localStorage.removeItem('demo_session');
+        } catch (err) {
+          console.error('Error clearing demo session:', err);
+        }
+        if (sb) {
+          try {
+            await sb.auth.signOut();
+          } catch (err) {
+            console.error('Sign out error:', err);
+          }
+        }
+        showLogin();
+      });
+
+      // Prefill saved profile
+      Object.entries(getSavedProfile()).forEach(([key, val]) => {
+        const el = document.getElementById(PROFILE_FIELDS[key]);
+        if (el) el.value = val;
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const profile = {};
+        Object.entries(PROFILE_FIELDS).forEach(([label, id]) => {
+          const el = document.getElementById(id);
+          profile[label] = el ? el.value.trim() : '';
+        });
+        try {
+          localStorage.setItem('institution_profile', JSON.stringify(profile));
+        } catch (err) {
+          setStatus(pStatus, 'Please allow site storage in your browser to save the profile.', true);
+          return;
+        }
+        setStatus(pStatus, 'Profile saved. It will be included when you submit or export a PDF.');
+      });
+
+      async function submitToZohoSheet(row) {
+        if (!sb) throw new Error('Backend is not configured.');
+        const { data, error } = await sb.functions.invoke('super-task', { body: row });
+        if (error) throw new Error(error.message || 'Submission failed.');
+        if (!data || data.status !== 'success') {
+          throw new Error((data && data.message) || 'Zoho Sheet rejected the submission.');
+        }
+      }
+
+      questionnaireForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const record = getActiveRecord();
+        if (!record) return;
+
+        // Hard validation guard: every question must be filled and valid
+        const answers = readFormAnswers();
+        const allValid = QUESTIONNAIRE_SCHEMA.every(({ id }) => {
+          const input = document.getElementById(id);
+          return input && answers[id] !== '' && input.checkValidity();
+        });
+        if (!allValid) {
+          updateFormProgress();
+          setStatus(qStatus, 'Please complete all 9 required questions with valid values before submitting.', true);
+          return;
+        }
+
+        const row = Object.assign(
+          {
+            'Submitted At': new Date().toISOString(),
+            'Cycle Year': String(record.year),
+            'Record Type': 'Submission'
+          },
+          getSavedProfile()
+        );
+        QUESTIONNAIRE_SCHEMA.forEach(({ label, id }) => {
+          row[label] = answers[id];
+        });
+
+        questionnaireSubmitBtn.disabled = true;
+
+        if (isDemoLoggedIn()) {
+          record.answers = answers;
+          record.status = 'submitted';
+          record.updatedAt = new Date().toISOString();
+          saveSubmissions(submissions);
+          showListView();
+          setStatus(listStatus, `${record.year} questionnaire submitted and locked (Demo Mode — saved locally).`);
+          return;
+        }
+
+        setStatus(qStatus, 'Submitting to Zoho Sheet...');
+        try {
+          await submitToZohoSheet(row);
+          record.answers = answers;
+          record.status = 'submitted';
+          record.updatedAt = new Date().toISOString();
+          saveSubmissions(submissions);
+          showListView();
+          setStatus(listStatus, `${record.year} questionnaire submitted successfully and locked for editing.`);
+        } catch (err) {
+          setStatus(qStatus, err.message || 'Submission failed. Please try again.', true);
+          updateFormProgress();
+        }
+      });
+
+      async function checkSession() {
+        if (isDemoLoggedIn()) {
+          showDashboard();
+          return;
+        }
+        if (!sb) return;
+        try {
+          const { data: { session } } = await sb.auth.getSession();
+          if (session?.user) showDashboard();
+        } catch (err) {
+          console.error('Session check failed:', err);
+        }
+      }
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>
