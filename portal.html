@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304b8e">
+  <meta name="description" content="TR Global Rankings Institution Portal — Data submission and management for participating universities.">
+  <title>Portal | TR Global Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="portal-body">
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="index.html" aria-label="TR Global Rankings home">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#launch">Our Launch</a>
+        <a href="about.html">About</a>
+        <a href="index.html#framework">Methodology</a>
+        <a href="index.html#contact">Contact</a>
+        <div class="user-chip" id="userChip">
+          <span class="user-avatar" aria-hidden="true">GU</span>
+          <span class="user-name" id="userName">Guest User</span>
+        </div>
+        <button type="button" class="logout-btn" id="signOutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="userEmail" class="hidden"></div>
+
+  <div class="workspace-container">
+    <main class="main-column">
+      <div class="welcome-card">
+        <div class="welcome-header">
+          <h1 class="welcome-title">KL University — Data Workspace</h1>
+        </div>
+        <p class="welcome-text">Manage your institutional profile and submit verified metrics for the 2028 ranking cycle.</p>
+      </div>
+
+      <div class="ranking-card" id="rankingCard">
+        <div class="ranking-card-top">
+          <div class="ranking-info">
+            <h2 class="ranking-title">TR World University Rankings 2028</h2>
+            <span class="ranking-badge" id="rankingStatus">In Progress</span>
+          </div>
+        </div>
+
+        <div class="ranking-progress">
+          <div class="progress-track">
+            <div class="progress-bar" id="progressFill" style="width: 0%"></div>
+          </div>
+          <span class="progress-label" id="progressText">0% Complete</span>
+        </div>
+
+        <div class="ranking-actions">
+          <button type="button" class="btn-primary" id="startSubmissionBtn">Start Submission</button>
+          <button type="button" class="btn-secondary" id="guidelinesBtn">View Guidelines</button>
+        </div>
+      </div>
+
+      <div class="submission-form hidden" id="submissionForm">
+        <div class="form-tabs" role="tablist" aria-label="Submission categories">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-faculty-students" data-tab="faculty-students">Faculty &amp; Students</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-research-citations" data-tab="research-citations">Research &amp; Citations</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-internationalization" data-tab="internationalization">Internationalization</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-csv-upload" data-tab="csv-upload">CSV / File Upload</button>
+        </div>
+
+        <div class="form-content">
+          <div class="tab-panel active" id="panel-faculty-students" role="tabpanel">
+            <h3>Faculty &amp; Students Data</h3>
+            <p class="panel-description">Enter information about your faculty and student population.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="totalFaculty">Total Faculty Members</label>
+                <input type="number" id="totalFaculty" name="totalFaculty" placeholder="e.g., 1500" min="0">
+              </div>
+              <div class="form-group">
+                <label for="totalStudents">Total Students</label>
+                <input type="number" id="totalStudents" name="totalStudents" placeholder="e.g., 25000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="facultyStudentRatio">Faculty-Student Ratio</label>
+                <input type="text" id="facultyStudentRatio" name="facultyStudentRatio" placeholder="e.g., 1:16">
+              </div>
+              <div class="form-group">
+                <label for="phdFaculty">Faculty with PhD (%)</label>
+                <input type="number" id="phdFaculty" name="phdFaculty" placeholder="e.g., 85" min="0" max="100">
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-research-citations" role="tabpanel">
+            <h3>Research &amp; Citations Data</h3>
+            <p class="panel-description">Provide research output and citation metrics.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="researchPapers">Total Research Papers (5 years)</label>
+                <input type="number" id="researchPapers" name="researchPapers" placeholder="e.g., 5000" min="0">
+              </div>
+              <div class="form-group">
+                <label for="citationsPerPaper">Citations per Paper</label>
+                <input type="number" id="citationsPerPaper" name="citationsPerPaper" placeholder="e.g., 12.5" min="0" step="0.1">
+              </div>
+              <div class="form-group">
+                <label for="hIndex">Institutional h-index</label>
+                <input type="number" id="hIndex" name="hIndex" placeholder="e.g., 145" min="0">
+              </div>
+              <div class="form-group">
+                <label for="researchIncome">Research Income (USD)</label>
+                <input type="number" id="researchIncome" name="researchIncome" placeholder="e.g., 50000000" min="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-internationalization" role="tabpanel">
+            <h3>Internationalization Data</h3>
+            <p class="panel-description">Enter international faculty and student information.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="internationalFaculty">International Faculty (%)</label>
+                <input type="number" id="internationalFaculty" name="internationalFaculty" placeholder="e.g., 25" min="0" max="100">
+              </div>
+              <div class="form-group">
+                <label for="internationalStudents">International Students (%)</label>
+                <input type="number" id="internationalStudents" name="internationalStudents" placeholder="e.g., 30" min="0" max="100">
+              </div>
+              <div class="form-group">
+                <label for="exchangePrograms">Exchange Programs</label>
+                <input type="number" id="exchangePrograms" name="exchangePrograms" placeholder="e.g., 50" min="0">
+              </div>
+              <div class="form-group">
+                <label for="internationalPartnerships">International Partnerships</label>
+                <input type="number" id="internationalPartnerships" name="internationalPartnerships" placeholder="e.g., 120" min="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-csv-upload" role="tabpanel">
+            <h3>CSV / File Upload</h3>
+            <p class="panel-description">Upload your data files. Accepted formats: CSV, XLSX, XLS.</p>
+
+            <div class="upload-area">
+              <div class="upload-dropzone" id="uploadDropzone" role="button" tabindex="0" aria-label="Upload CSV or Excel files">
+                <span class="upload-icon" aria-hidden="true">📁</span>
+                <p>Drag and drop your files here, or click to browse</p>
+                <small>CSV, XLSX, or XLS · Max 10 MB per file</small>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" multiple>
+              </div>
+              <div class="upload-list" id="uploadList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="portalStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="saveDraftBtn">Save Draft</button>
+          <button type="button" class="btn-primary" id="submitBtn">Submit</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="summary-column">
+      <div class="summary-card">
+        <h3 class="summary-title">Submission Status</h3>
+        <div class="summary-item">
+          <span class="summary-label">Status</span>
+          <span class="summary-value status-in-progress">In Progress</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Deadline</span>
+          <span class="summary-value">30 June 2027</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Coordinator</span>
+          <span class="summary-value">Dr. K. Ramakrishna</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Support</span>
+          <a href="mailto:support@trranking.com" class="summary-link">support@trranking.com</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal hidden" id="guidelinesModal" role="dialog" aria-modal="true" aria-labelledby="guidelinesTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="guidelinesTitle">Submission Guidelines</h2>
+        <button type="button" class="modal-close" id="closeGuidelinesBtn" aria-label="Close guidelines">×</button>
+      </div>
+      <div class="modal-body">
+        <h3>Data Requirements</h3>
+        <ul>
+          <li>All numerical values must be for the most recent academic year.</li>
+          <li>Faculty counts should include full-time and part-time academic staff.</li>
+          <li>Student counts should include both undergraduate and graduate students.</li>
+          <li>Research data should cover the last 5 years.</li>
+        </ul>
+        <h3>File Upload Guidelines</h3>
+        <ul>
+          <li>Maximum file size: 10 MB per file.</li>
+          <li>Accepted formats: CSV, XLSX, XLS.</li>
+          <li>Ensure column headers match the required data fields.</li>
+        </ul>
+        <h3>Deadlines</h3>
+        <p>All submissions must be completed by 30 June 2027, 23:59 UTC.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="identity footer-identity" href="index.html">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
+      <div class="footer-nav"><a href="about.html">About</a><a href="index.html#framework">Methodology</a><a href="index.html#contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

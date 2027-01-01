@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304b8e">
+  <meta name="description" content="TR Rankings - Questionnaire Portal">
+  <title>Questionnaire | TR Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+</head>
+<body>
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="index.html" aria-label="TR Global Rankings home">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#launch">Our Launch</a>
+        <a href="about.html">About</a>
+        <a href="index.html#framework">Methodology</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login-portal/index.html" class="submit-data-btn current">Submit Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="questionnaire-layout">
+    <aside class="sidebar" aria-label="Questionnaire sections">
+      <h2>MENU</h2>
+      <a href="#panel-profile" class="sidebar-link active" data-panel="profile" aria-current="true">
+        <span class="sidebar-link-icon" aria-hidden="true">👤</span>
+        Profile
+      </a>
+      <a href="#panel-statistics" class="sidebar-link" data-panel="statistics">
+        <span class="sidebar-link-icon" aria-hidden="true">📊</span>
+        Statistics
+      </a>
+      <a href="#panel-contact-list" class="sidebar-link" data-panel="contact-list">
+        <span class="sidebar-link-icon" aria-hidden="true">📋</span>
+        Contact List
+      </a>
+      <a href="#panel-questionnaire" class="sidebar-link" data-panel="questionnaire">
+        <span class="sidebar-link-icon" aria-hidden="true">📝</span>
+        Questionnaire
+      </a>
+    </aside>
+
+    <main class="main-content">
+      <div class="content-panel active" id="panel-profile">
+        <h1>Profile</h1>
+        <p>Manage your institutional profile information.</p>
+
+        <div class="form-section">
+          <h3>Institution Information</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="institutionName">Institution Name</label>
+              <input type="text" id="institutionName" required placeholder="Enter institution name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="institutionType">Institution Type</label>
+                <select id="institutionType">
+                  <option value="">Select type</option>
+                  <option value="public">Public University</option>
+                  <option value="private">Private University</option>
+                  <option value="college">College</option>
+                  <option value="institute">Institute</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="Enter full address"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="website">Website</label>
+                <input type="url" id="website" placeholder="https://">
+              </div>
+              <div class="form-group">
+                <label for="establishedYear">Year Established</label>
+                <input type="number" id="establishedYear" placeholder="e.g., 1900" min="1000" max="2026">
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Save Profile</button>
+            <div id="profileStatus" class="status-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="content-panel" id="panel-statistics">
+        <h1>Statistics</h1>
+        <p>View your submission statistics and progress.</p>
+
+        <div class="form-section">
+          <h3>Submission Overview</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="statTotal">Total Submissions</label>
+              <input type="text" id="statTotal" value="0" readonly>
+            </div>
+            <div class="form-group">
+              <label for="statPending">Pending Reviews</label>
+              <input type="text" id="statPending" value="0" readonly>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="statApproved">Approved Submissions</label>
+              <input type="text" id="statApproved" value="0" readonly>
+            </div>
+            <div class="form-group">
+              <label for="statLastDate">Last Submission Date</label>
+              <input type="text" id="statLastDate" value="Not submitted yet" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="panel-contact-list">
+        <h1>Contact List</h1>
+        <p>Manage your institution's contact information.</p>
+
+        <div class="form-section">
+          <h3>Add Contact</h3>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" required placeholder="Enter full name">
+              </div>
+              <div class="form-group">
+                <label for="contactRole">Role</label>
+                <select id="contactRole" required>
+                  <option value="">Select role</option>
+                  <option value="Coordinator">Coordinator</option>
+                  <option value="Data Manager">Data Manager</option>
+                  <option value="Dean">Dean</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" required placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" placeholder="Enter phone number">
+            </div>
+            <button type="submit" class="btn-submit">Add Contact</button>
+            <div id="contactStatus" class="status-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="form-section">
+          <h3>Existing Contacts</h3>
+          <div id="contactsList" class="contact-cards">
+            <p class="muted-note">No contacts added yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-panel" id="panel-questionnaire">
+        <h1>Questionnaire</h1>
+        <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
+
+        <form id="questionnaireForm">
+          <div class="form-section">
+            <h3>Section 1: Basic Information</h3>
+            <div class="form-group">
+              <label for="q1">1. What is your institution's total student enrollment?</label>
+              <input type="number" id="q1" placeholder="Enter number" min="0">
+            </div>
+            <div class="form-group">
+              <label for="q2">2. How many full-time faculty members does your institution have?</label>
+              <input type="number" id="q2" placeholder="Enter number" min="0">
+            </div>
+            <div class="form-group">
+              <label for="q3">3. What is the total number of academic programs offered?</label>
+              <input type="number" id="q3" placeholder="Enter number" min="0">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Section 2: Research Output</h3>
+            <div class="form-group">
+              <label for="q4">4. Number of research publications in the last 5 years:</label>
+              <input type="number" id="q4" placeholder="Enter number" min="0">
+            </div>
+            <div class="form-group">
+              <label for="q5">5. Total research funding received (in USD):</label>
+              <input type="number" id="q5" placeholder="Enter amount" min="0">
+            </div>
+            <div class="form-group">
+              <label for="q6">6. Number of research collaborations with international institutions:</label>
+              <input type="number" id="q6" placeholder="Enter number" min="0">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Section 3: Internationalization</h3>
+            <div class="form-group">
+              <label for="q7">7. Percentage of international students:</label>
+              <input type="number" id="q7" placeholder="Enter percentage" min="0" max="100" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="q8">8. Percentage of international faculty:</label>
+              <input type="number" id="q8" placeholder="Enter percentage" min="0" max="100" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="q9">9. Number of exchange programs active:</label>
+              <input type="number" id="q9" placeholder="Enter number" min="0">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Questionnaire</button>
+          <div id="questionnaireStatus" class="status-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="identity footer-identity" href="index.html">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
+      <div class="footer-nav"><a href="about.html">About</a><a href="index.html#framework">Methodology</a><a href="index.html#contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const STORAGE_CONTACTS_KEY = 'tr_questionnaire_contacts';
+      const setStatus = (el, text, isError = false) => {
+        el.textContent = text;
+        el.className = `status-msg show ${isError ? 'err' : 'ok'}`;
+      };
+
+      const readJson = (key, fallback) => {
+        try {
+          return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+        } catch (err) {
+          return fallback;
+        }
+      };
+
+      // Sidebar navigation
+      const sidebarLinks = document.querySelectorAll('.sidebar-link[data-panel]');
+      sidebarLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          sidebarLinks.forEach((l) => {
+            l.classList.remove('active');
+            l.removeAttribute('aria-current');
+          });
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'true');
+
+          document.querySelectorAll('.content-panel').forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `panel-${link.dataset.panel}`);
+          });
+        });
+      });
+
+      // Contacts list rendering
+      const contactsList = document.getElementById('contactsList');
+      let contacts = readJson(STORAGE_CONTACTS_KEY, []);
+
+      function renderContacts() {
+        contactsList.innerHTML = '';
+        if (!contacts.length) {
+          const empty = document.createElement('p');
+          empty.className = 'muted-note';
+          empty.textContent = 'No contacts added yet.';
+          contactsList.appendChild(empty);
+          return;
+        }
+
+        contacts.forEach((contact, index) => {
+          const card = document.createElement('div');
+          card.className = 'contact-entry';
+
+          const info = document.createElement('div');
+          const nameEl = document.createElement('strong');
+          nameEl.textContent = `${contact.name} (${contact.role})`;
+          const metaEl = document.createElement('div');
+          const metaSpan = document.createElement('span');
+          metaSpan.textContent = [contact.email, contact.phone].filter(Boolean).join(' · ');
+          metaEl.appendChild(metaSpan);
+          info.appendChild(nameEl);
+          info.appendChild(metaEl);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'upload-item-remove';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', () => {
+            contacts.splice(index, 1);
+            try {
+              localStorage.setItem(STORAGE_CONTACTS_KEY, JSON.stringify(contacts));
+            } catch (err) {
+              // Ignore storage errors when updating in-memory list
+            }
+            renderContacts();
+          });
+
+          card.appendChild(info);
+          card.appendChild(removeBtn);
+          contactsList.appendChild(card);
+        });
+      }
+
+      renderContacts();
+
+      // Forms
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        setStatus(
+          document.getElementById('profileStatus'),
+          'Profile saved locally.'
+        );
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const contact = {
+          name: document.getElementById('contactName').value.trim(),
+          role: document.getElementById('contactRole').value,
+          email: document.getElementById('contactEmail').value.trim(),
+          phone: document.getElementById('contactPhone').value.trim()
+        };
+        contacts.push(contact);
+        try {
+          localStorage.setItem(STORAGE_CONTACTS_KEY, JSON.stringify(contacts));
+        } catch (err) {
+          // Keep contact visible in current session even if storage is blocked
+        }
+        renderContacts();
+        e.target.reset();
+        setStatus(
+          document.getElementById('contactStatus'),
+          'Contact added successfully.'
+        );
+      });
+
+      let submissionCount = 0;
+      document.getElementById('questionnaireForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submissionCount += 1;
+        document.getElementById('statTotal').value = String(submissionCount);
+        document.getElementById('statPending').value = String(submissionCount);
+        document.getElementById('statLastDate').value = new Date().toLocaleDateString();
+        setStatus(
+          document.getElementById('questionnaireStatus'),
+          'Questionnaire saved for this session. Use the login portal to submit directly to TR Rankings.'
+        );
+      });
+    })();
+  </script>
+</body>
+</html>

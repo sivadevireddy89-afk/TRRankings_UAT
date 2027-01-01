@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304b8e">
+  <meta name="description" content="TR Rankings - Data Submission Portal for Students and University Visitors">
+  <title>TR Rankings | Data Submission Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+</head>
+<body>
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="index.html" aria-label="TR Global Rankings home">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <button type="button" class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#launch">Our Launch</a>
+        <a href="about.html">About</a>
+        <a href="index.html#framework">Methodology</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login-portal/index.html" class="submit-data-btn current">Submit Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-page-content">
+    <h1 class="login-title">Data Submission Portal</h1>
+    <p class="login-subtitle">Enter your email and password to login.</p>
+
+    <div class="portal-card">
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" autocomplete="email" required placeholder="your.email@example.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn-primary btn-block">Login</button>
+      </form>
+
+      <div class="forgot-password-link" id="loginLinks">
+        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+        &nbsp;·&nbsp;
+        <a href="#" id="requestAccessLink">Request Access</a>
+      </div>
+
+      <form id="requestForm" class="hidden">
+        <div class="form-group">
+          <label for="reqName">Full Name</label>
+          <input type="text" id="reqName" autocomplete="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label for="reqEmail">Email</label>
+          <input type="email" id="reqEmail" autocomplete="email" required placeholder="name@institution.edu">
+        </div>
+        <div class="form-group">
+          <label for="reqInstitution">Institution</label>
+          <input type="text" id="reqInstitution" autocomplete="organization" required placeholder="University or organization">
+        </div>
+        <div class="form-group">
+          <label for="reqRole">Role</label>
+          <select id="reqRole" required>
+            <option value="student">Student</option>
+            <option value="visitor">University Visitor</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary btn-block">Submit Access Request</button>
+        <button type="button" id="backToLoginBtn" class="btn-secondary btn-block btn-mt">Back to Login</button>
+      </form>
+
+      <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="fallback-note">
+      Need help with credentials? Contact <a href="mailto:admin@trranking.com">admin@trranking.com</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="identity footer-identity" href="index.html">
+        <img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo" width="60" height="60">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
+      <div class="footer-nav"><a href="about.html">About</a><a href="index.html#framework">Methodology</a><a href="index.html#contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    (() => {
+      const SUPABASE_URL = 'https://jeaxzurnvuyzuernqovj.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_WfNTASFUCg9jXx4wXkJwug_lvU0Uh1U';
+
+      const statusMsg = document.getElementById('statusMsg');
+      const loginForm = document.getElementById('loginForm');
+      const loginLinks = document.getElementById('loginLinks');
+      const requestForm = document.getElementById('requestForm');
+      const backToLoginBtn = document.getElementById('backToLoginBtn');
+      const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+      const requestAccessLink = document.getElementById('requestAccessLink');
+
+      const sb = window.supabase && typeof window.supabase.createClient === 'function'
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+      function showStatus(text, isError = false) {
+        statusMsg.textContent = text;
+        statusMsg.className = `status-msg show ${isError ? 'err' : 'ok'}`;
+      }
+
+      function setRequestMode(openRequest) {
+        loginForm.classList.toggle('hidden', openRequest);
+        loginLinks.classList.toggle('hidden', openRequest);
+        requestForm.classList.toggle('hidden', !openRequest);
+        statusMsg.className = 'status-msg';
+      }
+
+      backToLoginBtn.addEventListener('click', () => setRequestMode(false));
+
+      requestAccessLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        setRequestMode(true);
+      });
+
+      forgotPasswordLink.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        if (!email) {
+          showStatus('Enter your email address above first, then click Forgot Password.', true);
+          document.getElementById('loginEmail').focus();
+          return;
+        }
+        if (!sb) {
+          showStatus('Please contact admin@trranking.com to reset your password.', true);
+          return;
+        }
+        const { error } = await sb.auth.resetPasswordForEmail(email);
+        if (error) {
+          showStatus(error.message || 'Could not send password reset email.', true);
+        } else {
+          showStatus('If an account exists for that email, a password reset link has been sent.');
+        }
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!sb) return showStatus('Authentication service is unavailable. Please try again later.', true);
+
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+
+        try {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) {
+            showStatus(error.message || 'Login failed.', true);
+          } else {
+            showStatus('Logged in successfully. Redirecting to questionnaire...');
+            setTimeout(() => {
+              window.location.href = 'questionnaire.html';
+            }, 800);
+          }
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      requestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!sb) return showStatus('Backend service is unavailable. Please try again later.', true);
+
+        const submitBtn = requestForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+
+        const payload = {
+          name: document.getElementById('reqName').value.trim(),
+          email: document.getElementById('reqEmail').value.trim(),
+          institution: document.getElementById('reqInstitution').value.trim(),
+          role: document.getElementById('reqRole').value
+        };
+
+        try {
+          const { error } = await sb.from('access_requests').insert(payload);
+          if (error) {
+            showStatus(error.message || 'Could not submit access request.', true);
+          } else {
+            requestForm.reset();
+            showStatus('Access request submitted. An administrator will review it.');
+          }
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      async function checkSession() {
+        if (!sb) return;
+        try {
+          const { data: { session } } = await sb.auth.getSession();
+          if (session?.user) {
+            window.location.href = 'questionnaire.html';
+          }
+        } catch (err) {
+          console.error('Session check failed:', err);
+        }
+      }
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>
